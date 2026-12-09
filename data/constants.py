@@ -1,0 +1,3 @@
+DEFAULT_USER_PASSWORD = "password123"
+USER_EMAIL_DOMAIN = "example.com"
+USER_NAME_PREFIX = "QA User"

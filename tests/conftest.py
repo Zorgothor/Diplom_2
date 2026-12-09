@@ -1,7 +1,7 @@
 import pytest
 
 from api.client import StellarBurgersApi
-from api.data import make_user
+from utils.generators import make_user
 
 
 @pytest.fixture
@@ -15,7 +15,7 @@ def registered_user(api: StellarBurgersApi) -> dict:
     user = make_user()
 
     response = api.register(user)
-    assert response.status_code == 200, response.text
+    response.raise_for_status()
     body = response.json()
 
     user_with_tokens = {
@@ -35,7 +35,7 @@ def ingredient_ids() -> list[str]:
     api = StellarBurgersApi()
 
     response = api.get_ingredients()
-    assert response.status_code == 200, response.text
+    response.raise_for_status()
 
     ingredients = response.json()["data"]
     ids_by_type: dict[str, str] = {}

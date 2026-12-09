@@ -1,7 +1,8 @@
 import allure
 import pytest
 
-from api.data import make_user, user_credentials
+from utils.generators import make_user
+from utils.helpers import user_credentials
 
 
 @allure.epic("Stellar Burgers API")

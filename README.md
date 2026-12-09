@@ -13,8 +13,13 @@
 
 ## Структура проекта
 
-- `api/client.py` — обёртка над HTTP API (`StellarBurgersApi`);
-- `api/data.py` — генерация уникальных пользователей и тестовые данные;
+- `api/client.py` — обёртка над HTTP API (`StellarBurgersApi`), все методы
+  с HTTP-запросами обёрнуты в `@allure.step`;
+- `config.py` — конфигурация адреса API;
+- `data/urls.py` — статический адрес API;
+- `data/constants.py` — статические тестовые данные;
+- `utils/generators.py` — генератор уникального пользователя;
+- `utils/helpers.py` — вспомогательные функции;
 - `tests/conftest.py` — фикстуры (`api`, `registered_user`, `ingredient_ids`);
 - `tests/test_create_user.py` — создание пользователя;
 - `tests/test_login_user.py` — авторизация пользователя;
